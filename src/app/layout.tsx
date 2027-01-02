@@ -3,7 +3,6 @@ import "@policyengine/ui-kit/styles.css";
 
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import Script from 'next/script';
 import { TAKE_CONSTITUENCY_FROM_ADDRESS } from '../utils/constituencyLinks';
 
 export const metadata: Metadata = {
@@ -39,21 +38,6 @@ export default function RootLayout({
       </head>
       <body>
         <PolicyEngineShell country="uk">{children}        </PolicyEngineShell>
-        {/* Google Analytics: policyengine.org's GA4 property; this app is served at policyengine.org/uk/local-areas-dashboard through a rewrite, where the main site's GA does not reach. */}
-        {process.env.NODE_ENV === 'production' && (
-          <>
-            <Script
-              src="https://www.googletagmanager.com/gtag/js?id=G-2YHG89FY0N"
-              strategy="afterInteractive"
-            />
-            <Script id="google-analytics" strategy="afterInteractive">
-              {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-2YHG89FY0N');`}
-            </Script>
-          </>
-        )}
       </body>
     </html>
   );
