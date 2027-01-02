@@ -4,6 +4,7 @@ import "@policyengine/ui-kit/styles.css";
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import Script from 'next/script';
+import { TAKE_CONSTITUENCY_FROM_ADDRESS } from '../utils/constituencyLinks';
 
 export const metadata: Metadata = {
   title: 'UK Autumn Budget 2025: Local area analysis',
@@ -24,6 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en-GB">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: TAKE_CONSTITUENCY_FROM_ADDRESS }} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
